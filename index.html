@@ -1,0 +1,646 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kevin Flores | Growth & Estratégia Digital</title>
+    
+    <!-- Fonte Inter (Apple/Stripe Vibe) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- Configuração do Tailwind Premium -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            dark: '#050505',
+                            orange: '#ff6b00',
+                            orangeGlow: 'rgba(255, 107, 0, 0.5)'
+                        }
+                    },
+                    animation: {
+                        'spin-slow': 'spin 8s linear infinite',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            background-color: #050505;
+            color: #ffffff;
+            overflow-x: hidden;
+        }
+
+        /* Fundo com ruído sutil e gradiente radial (Estilo Linear/Stripe) */
+        .bg-premium {
+            background-image: 
+                radial-gradient(circle at 15% 50%, rgba(255, 107, 0, 0.08), transparent 25%),
+                radial-gradient(circle at 85% 30%, rgba(255, 107, 0, 0.05), transparent 25%);
+        }
+
+        /* Glassmorphism Cards */
+        .glass-card {
+            background: rgba(255, 255, 255, 0.02);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            border-radius: 1rem;
+            transition: all 0.3s ease;
+        }
+        .glass-card:hover {
+            border-color: rgba(255, 107, 0, 0.3);
+            box-shadow: 0 10px 40px -10px rgba(255, 107, 0, 0.1);
+            transform: translateY(-2px);
+        }
+
+        .btn-led-wrapper {
+            position: relative;
+            display: inline-flex;
+            border-radius: 9999px;
+            padding: 2px;
+            overflow: hidden;
+            z-index: 1;
+            transition: all 0.3s ease;
+        }
+
+        .btn-led-wrapper::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: conic-gradient(from 0deg, transparent 70%, #ff6b00 100%);
+            animation: rotate-led 2s linear infinite;
+            z-index: -1;
+        }
+
+        .btn-led-inner {
+            background-color: #050505;
+            border-radius: 9999px;
+            padding: 1rem 2rem;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+            color: white;
+            transition: background-color 0.3s ease;
+        }
+
+        .btn-led-wrapper:hover {
+            box-shadow: 0 0 30px rgba(255, 107, 0, 0.4);
+            transform: scale(1.02);
+        }
+        .btn-led-wrapper:hover .btn-led-inner {
+            background-color: #1a0b00; /* Fundo levemente alaranjado no hover */
+        }
+
+        @keyframes rotate-led {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        /* Efeito Glow para textos */
+        .text-glow {
+            text-shadow: 0 0 20px rgba(255, 107, 0, 0.5);
+        }
+        
+        .text-gradient {
+            background: linear-gradient(to right, #ffffff, #ff6b00);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* Scroll Animations */
+        .animate-on-scroll {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+        }
+        .animate-on-scroll.is-visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #050505; 
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #333; 
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #ff6b00; 
+        }
+        
+        /* Inputs Premium */
+        .input-premium {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            color: white;
+            transition: all 0.3s ease;
+        }
+        .input-premium:focus {
+            outline: none;
+            border-color: #ff6b00;
+            box-shadow: 0 0 15px rgba(255, 107, 0, 0.2);
+            background: rgba(255, 255, 255, 0.05);
+        }
+    </style>
+</head>
+<body class="bg-premium antialiased selection:bg-brand-orange selection:text-white">
+
+    <header class="fixed w-full top-0 z-50 bg-[#050505]/70 backdrop-blur-xl border-b border-white/5">
+        <div class="container mx-auto px-6 py-4 flex justify-between items-center">
+            <div class="text-xl font-bold tracking-tighter text-white flex items-center gap-2">
+                <div class="w-2 h-2 rounded-full bg-brand-orange shadow-[0_0_10px_#ff6b00]"></div>
+                Kevin Flores
+            </div>
+            <nav class="hidden md:flex space-x-8 text-sm font-medium text-gray-400">
+                <a href="#sobre" class="hover:text-brand-orange transition">Sobre</a>
+                <a href="#servicos" class="hover:text-brand-orange transition">Serviços</a>
+                <a href="#experiencia" class="hover:text-brand-orange transition">Experiência</a>
+            </nav>
+            <a href="#contato" class="hidden md:inline-flex items-center justify-center px-5 py-2 text-sm font-medium text-white glass-card hover:text-brand-orange hover:border-brand-orange">
+                Agendar Reunião
+            </a>
+        </div>
+    </header>
+
+    <section class="relative pt-32 pb-20 md:pt-48 md:pb-32 px-6 min-h-screen flex items-center">
+        <!-- Elemento de luz de fundo -->
+        <div class="absolute top-1/4 left-1/4 w-[500px] h-[500px] bg-brand-orange/20 rounded-full blur-[120px] -z-10 pointer-events-none"></div>
+
+        <div class="container mx-auto max-w-7xl">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+                
+                <!-- Coluna de Texto -->
+                <div class="space-y-8 z-10 animate-on-scroll">
+                    <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-brand-orange/30 bg-brand-orange/10 text-brand-orange text-xs font-semibold uppercase tracking-widest backdrop-blur-sm">
+                        <i class="fa-solid fa-bolt"></i> Consultor Estratégico
+                    </div>
+                    
+                    <h1 class="text-5xl md:text-6xl lg:text-7xl font-extrabold leading-[1.1] tracking-tight">
+                        Transformo Marketing em <span class="text-brand-orange text-glow">Crescimento Real</span> para Empresas que Querem Escalar.
+                    </h1>
+                    
+                    <p class="text-lg md:text-xl text-gray-400 leading-relaxed max-w-xl font-light">
+                        Marketing Estratégico, Growth, CRM, Automação, Inteligência Artificial, SEO e Performance para gerar mais oportunidades, vendas e crescimento sustentável.
+                    </p>
+                    
+                    <div class="flex flex-col sm:flex-row gap-5 pt-4">
+                        <!-- CTA Principal com LED Animado -->
+                        <a href="#contato" class="btn-led-wrapper w-full sm:w-auto">
+                            <span class="btn-led-inner">
+                                Agendar Consultoria Gratuita <i class="fa-solid fa-arrow-right ml-2"></i>
+                            </span>
+                        </a>
+                        
+                        <!-- CTA Secundário -->
+                        <a href="#sobre" class="inline-flex items-center justify-center px-8 py-4 rounded-full border border-white/10 text-white font-medium hover:bg-white/5 transition-all w-full sm:w-auto group">
+                            Conhecer Minha Trajetória
+                            <i class="fa-solid fa-chevron-down ml-2 text-gray-500 group-hover:text-white transition-colors"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <div class="relative flex justify-center lg:justify-end animate-on-scroll delay-200">
+                    <!-- Brilho atrás da imagem -->
+                    <div class="absolute inset-0 bg-brand-orange/30 blur-[80px] rounded-full scale-75 -z-10"></div>
+                    
+                    <div class="relative w-full max-w-md perspective-1000">
+                        <!-- 
+                          IMPORTANTE: Renomeie o arquivo de imagem no seu computador para 'foto-perfil.png' 
+                          antes de fazer o upload para o GitHub. Isso evita problemas de link quebrado.
+                        -->
+                        <img 
+                            src="foto-perfil.png" 
+                            alt="Kevin Flores - Cartão Digital Futurista" 
+                            class="w-full h-auto object-contain drop-shadow-[0_0_30px_rgba(255,107,0,0.4)] hover:scale-[1.02] transition-transform duration-500"
+                            onerror="this.src='https://placehold.co/600x900/0a0a0a/ff6b00?text=Substitua+por+foto-perfil.png'"
+                        />
+                        
+                        <!-- Badges flutuantes -->
+                        <div class="absolute -left-8 top-1/4 glass-card p-4 flex items-center gap-3 animate-[bounce_4s_infinite]">
+                            <div class="w-10 h-10 rounded-full bg-brand-orange/20 flex items-center justify-center text-brand-orange">
+                                <i class="fa-solid fa-robot"></i>
+                            </div>
+                            <div class="hidden sm:block text-sm font-semibold">AI Marketing</div>
+                        </div>
+                        
+                        <div class="absolute -right-4 bottom-1/3 glass-card p-4 flex items-center gap-3 animate-[bounce_5s_infinite_reverse]">
+                            <div class="w-10 h-10 rounded-full bg-green-500/20 flex items-center justify-center text-green-500">
+                                <i class="fa-solid fa-chart-line"></i>
+                            </div>
+                            <div class="hidden sm:block text-sm font-semibold text-left">
+                                <span class="block text-green-400 font-bold">+ ROI</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-12 border-y border-white/5 bg-white/[0.01]">
+        <div class="container mx-auto px-6 overflow-hidden">
+            <div class="flex flex-wrap justify-center gap-4 md:gap-8">
+                <!-- Cards de Tags -->
+                <div class="glass-card px-6 py-3 flex items-center gap-3 text-gray-300 hover:text-brand-orange">
+                    <i class="fa-solid fa-rocket"></i> <span class="font-medium">Growth Marketing</span>
+                </div>
+                <div class="glass-card px-6 py-3 flex items-center gap-3 text-gray-300 hover:text-brand-orange">
+                    <i class="fa-solid fa-bullseye"></i> <span class="font-medium">Performance</span>
+                </div>
+                <div class="glass-card px-6 py-3 flex items-center gap-3 text-gray-300 hover:text-brand-orange">
+                    <i class="fa-solid fa-microchip"></i> <span class="font-medium">IA Aplicada</span>
+                </div>
+                <div class="glass-card px-6 py-3 flex items-center gap-3 text-gray-300 hover:text-brand-orange">
+                    <i class="fa-solid fa-magnifying-glass-chart"></i> <span class="font-medium">SEO Estratégico</span>
+                </div>
+                <div class="glass-card px-6 py-3 flex items-center gap-3 text-gray-300 hover:text-brand-orange">
+                    <i class="fa-solid fa-diagram-project"></i> <span class="font-medium">CRM & Automação</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="sobre" class="py-32 relative">
+        <div class="container mx-auto px-6 max-w-5xl animate-on-scroll">
+            <div class="glass-card p-10 md:p-16 relative overflow-hidden">
+                <!-- Efeito de luz interno -->
+                <div class="absolute top-0 right-0 w-64 h-64 bg-brand-orange/10 rounded-full blur-[80px]"></div>
+                
+                <h2 class="text-3xl md:text-5xl font-bold mb-8">Quem é <span class="text-brand-orange">Kevin Flores?</span></h2>
+                
+                <div class="space-y-6 text-gray-300 text-lg md:text-xl font-light leading-relaxed relative z-10">
+                    <p>
+                        Meu nome é Kevin Flores. Sou profissional de Marketing com forte background em <strong class="text-white font-medium">Growth Marketing, Performance, CRM, SEO, Automação e Inteligência Artificial.</strong>
+                    </p>
+                    <p>
+                        Ao longo da minha carreira, atuei em projetos focados na geração de demanda, aquisição de clientes, retenção e estratégias de crescimento acelerado, tanto para negócios B2B quanto B2C. Tenho expertise profunda em estruturar ecossistemas digitais, unindo e-commerce, branding, tráfego pago e automação de processos.
+                    </p>
+                    <p>
+                        Atualmente, faço parte da equipe de <strong class="text-white font-medium">Marketing e Inovação da Imagem Geosistemas</strong>, líder em inteligência geográfica, e simultaneamente desenvolvo projetos estratégicos através da minha marca pessoal para clientes seletos.
+                    </p>
+                    <p class="text-white font-medium border-l-4 border-brand-orange pl-6 mt-8">
+                        "Meu objetivo não é apenas gerar cliques, mas ajudar empresas a construir máquinas de atração de clientes, aumentando sua presença digital e transformando marketing em crescimento previsível e escalável."
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="experiencia" class="py-24 bg-white/[0.01]">
+        <div class="container mx-auto px-6 max-w-4xl">
+            <div class="text-center mb-16 animate-on-scroll">
+                <h2 class="text-3xl md:text-4xl font-bold">Trajetória e <span class="text-brand-orange">Evolução</span></h2>
+                <p class="text-gray-400 mt-4">Uma base sólida construída sobre dados, tecnologia e estratégia.</p>
+            </div>
+
+            <div class="relative border-l border-white/10 ml-4 md:ml-0 md:pl-0 space-y-12">
+                
+                <!-- Item Experiência 1 -->
+                <div class="relative pl-8 md:pl-0 animate-on-scroll">
+                    <div class="md:grid md:grid-cols-5 md:gap-8 items-start">
+                        <div class="hidden md:block col-span-1 text-right pt-1">
+                            <span class="text-brand-orange font-bold">Atual</span>
+                        </div>
+                        <div class="absolute w-4 h-4 rounded-full bg-brand-orange shadow-[0_0_10px_#ff6b00] left-[-8px] md:left-[20%] md:-ml-[8px] top-1.5 border-4 border-[#050505]"></div>
+                        <div class="md:col-span-4 md:pl-12">
+                            <h3 class="text-xl font-bold text-white mb-1">Marketing e Inovação</h3>
+                            <p class="text-brand-orange text-sm mb-4">Imagem Geosistemas</p>
+                            <p class="text-gray-400 text-sm md:text-base leading-relaxed">
+                                Atuação estratégica unindo dados espaciais e inovação mercadológica para alavancar soluções B2B complexas.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Item Experiência 2 -->
+                <div class="relative pl-8 md:pl-0 animate-on-scroll">
+                    <div class="md:grid md:grid-cols-5 md:gap-8 items-start">
+                        <div class="hidden md:block col-span-1 text-right pt-1">
+                            <span class="text-gray-500 font-semibold">Consultoria</span>
+                        </div>
+                        <div class="absolute w-3 h-3 rounded-full bg-gray-600 left-[-6px] md:left-[20%] md:-ml-[6px] top-2 border-2 border-[#050505]"></div>
+                        <div class="md:col-span-4 md:pl-12">
+                            <h3 class="text-xl font-bold text-white mb-1">Projetos Estratégicos e Growth</h3>
+                            <p class="text-gray-400 mb-4 text-sm">Marca Pessoal</p>
+                            <p class="text-gray-400 text-sm md:text-base leading-relaxed">
+                                Consultoria para empresas focada em estruturação de funis de vendas, aquisição, retenção, e implementação de IA e automação no setor de marketing.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Formação e Certificações -->
+                <div class="relative pl-8 md:pl-0 animate-on-scroll pt-8">
+                     <div class="md:grid md:grid-cols-5 md:gap-8 items-start">
+                        <div class="hidden md:block col-span-1 text-right pt-1">
+                            <span class="text-gray-500 font-semibold">Formação</span>
+                        </div>
+                        <div class="absolute w-3 h-3 rounded-full bg-white/30 left-[-6px] md:left-[20%] md:-ml-[6px] top-10 md:top-2 border-2 border-[#050505]"></div>
+                        <div class="md:col-span-4 md:pl-12">
+                            <div class="glass-card p-6">
+                                <h4 class="text-lg font-bold text-white mb-2"><i class="fa-solid fa-graduation-cap text-brand-orange mr-2"></i> Publicidade e Marketing</h4>
+                                <p class="text-gray-400 text-sm mb-6">Universidade Paulista (UNIP)</p>
+                                
+                                <h5 class="text-sm font-semibold text-white mb-3 uppercase tracking-wider">Certificações Premium</h5>
+                                <ul class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm text-gray-400">
+                                    <li><i class="fa-solid fa-check text-brand-orange mr-2"></i> HubSpot Inbound Marketing</li>
+                                    <li><i class="fa-solid fa-check text-brand-orange mr-2"></i> SEO Summit</li>
+                                    <li><i class="fa-solid fa-check text-brand-orange mr-2"></i> Especialização em Growth</li>
+                                    <li><i class="fa-solid fa-check text-brand-orange mr-2"></i> IA para Marketing</li>
+                                    <li><i class="fa-solid fa-check text-brand-orange mr-2"></i> Marketing 1.0 ao 5.0</li>
+                                    <li><i class="fa-solid fa-check text-brand-orange mr-2"></i> Gestão de Tráfego</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="servicos" class="py-32 relative">
+        <div class="container mx-auto px-6">
+            <div class="text-center max-w-3xl mx-auto mb-20 animate-on-scroll">
+                <h2 class="text-4xl md:text-5xl font-bold mb-6">Ecosistema de <span class="text-brand-orange">Soluções</span></h2>
+                <p class="text-xl text-gray-400 font-light">Estratégias integradas para cobrir todas as etapas do funil da sua empresa, da atração à retenção.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 max-w-7xl mx-auto">
+                <!-- Card 1 -->
+                <div class="glass-card p-8 group animate-on-scroll">
+                    <div class="w-14 h-14 rounded-xl bg-white/5 flex items-center justify-center text-2xl text-brand-orange mb-6 group-hover:bg-brand-orange group-hover:text-white transition-colors">
+                        <i class="fa-solid fa-arrow-trend-up"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3 text-white">Growth Marketing</h3>
+                    <p class="text-gray-400 text-sm leading-relaxed">Desenvolvimento de estratégias de crescimento escalável, baseadas em testes rápidos, análise de dados e otimização contínua.</p>
+                </div>
+
+                <!-- Card 2 -->
+                <div class="glass-card p-8 group animate-on-scroll">
+                    <div class="w-14 h-14 rounded-xl bg-white/5 flex items-center justify-center text-2xl text-brand-orange mb-6 group-hover:bg-brand-orange group-hover:text-white transition-colors">
+                        <i class="fa-solid fa-robot"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3 text-white">Inteligência Artificial</h3>
+                    <p class="text-gray-400 text-sm leading-relaxed">Implementação de ferramentas de IA para otimizar processos de marketing, geração de conteúdo, atendimento e análise de vendas.</p>
+                </div>
+
+                <!-- Card 3 -->
+                <div class="glass-card p-8 group animate-on-scroll">
+                    <div class="w-14 h-14 rounded-xl bg-white/5 flex items-center justify-center text-2xl text-brand-orange mb-6 group-hover:bg-brand-orange group-hover:text-white transition-colors">
+                        <i class="fa-solid fa-diagram-next"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3 text-white">CRM & Automação</h3>
+                    <p class="text-gray-400 text-sm leading-relaxed">Estruturação completa de funis de vendas, automação de e-mails, réguas de relacionamento e integração de dados de clientes.</p>
+                </div>
+
+                <!-- Card 4 -->
+                <div class="glass-card p-8 group animate-on-scroll">
+                    <div class="w-14 h-14 rounded-xl bg-white/5 flex items-center justify-center text-2xl text-brand-orange mb-6 group-hover:bg-brand-orange group-hover:text-white transition-colors">
+                        <i class="fa-brands fa-google"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3 text-white">Tráfego & SEO</h3>
+                    <p class="text-gray-400 text-sm leading-relaxed">Gestão de campanhas de alta performance (Google Ads, Meta Ads) e posicionamento orgânico estratégico no Google para atração de leads qualificados.</p>
+                </div>
+
+                <!-- Card 5 -->
+                <div class="glass-card p-8 group animate-on-scroll">
+                    <div class="w-14 h-14 rounded-xl bg-white/5 flex items-center justify-center text-2xl text-brand-orange mb-6 group-hover:bg-brand-orange group-hover:text-white transition-colors">
+                        <i class="fa-solid fa-code"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3 text-white">Web & E-commerce</h3>
+                    <p class="text-gray-400 text-sm leading-relaxed">Desenvolvimento de sites institucionais modernos, landing pages focadas em conversão extrema e gestão técnica de lojas virtuais.</p>
+                </div>
+
+                <!-- Card 6 -->
+                <div class="glass-card p-8 group animate-on-scroll">
+                    <div class="w-14 h-14 rounded-xl bg-white/5 flex items-center justify-center text-2xl text-brand-orange mb-6 group-hover:bg-brand-orange group-hover:text-white transition-colors">
+                        <i class="fa-regular fa-lightbulb"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3 text-white">Consultoria Estratégica</h3>
+                    <p class="text-gray-400 text-sm leading-relaxed">Planejamento 360º de marketing e branding. Uma imersão no seu negócio para definir o posicionamento e o roadmap de crescimento.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-24 bg-[#050505] relative overflow-hidden">
+        <div class="absolute inset-0 bg-[url('data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNjAiIGhlaWdodD0iNjAiIHZpZXdCb3g9IjAgMCA2MCA2MCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48ZyBmaWxsPSJub25lIiBmaWxsLXJ1bGU9ImV2ZW5vZGQiPjxwYXRoIGQ9Ik0zNiAzNHYtNGgtMnY0aC00djJoNHY0aDJ2LTRoNHYtMmgtNHptMC0zMFYwaC0ydjRoLTR2MmgoNHY0aDJWNmgoNFY0aC00ek02IDM0di00SDR2NGgtNHYyaDR2NGgydi00aDR2LTJINnpNNiA0VjBINFY0aC00djJoNHY0aDJWNmg0VjRINnoiIGZpbGw9IiNmZjZiMDAiIGZpbGwtb3BhY2l0eT0iMC4wMyIvPjwvZz48L3N2Zz4=')]"></div>
+        
+        <div class="container mx-auto px-6 relative z-10">
+            <div class="flex flex-col lg:flex-row gap-16 items-center">
+                <div class="lg:w-1/3 animate-on-scroll">
+                    <h2 class="text-3xl md:text-4xl font-bold mb-6">Por que trabalhar comigo?</h2>
+                    <p class="text-gray-400 mb-8">A diferença entre gastar com marketing e investir em crescimento está na estratégia e na tecnologia aplicada.</p>
+                </div>
+                
+                <div class="lg:w-2/3 grid grid-cols-1 sm:grid-cols-2 gap-4 animate-on-scroll delay-100">
+                    <div class="glass-card p-5 flex items-start gap-4">
+                        <i class="fa-solid fa-chart-pie text-brand-orange mt-1"></i>
+                        <div>
+                            <h4 class="font-bold text-white text-sm uppercase tracking-wide">Orientação a Dados</h4>
+                            <p class="text-gray-500 text-sm mt-1">Decisões baseadas em números reais, não achismos.</p>
+                        </div>
+                    </div>
+                    <div class="glass-card p-5 flex items-start gap-4">
+                        <i class="fa-solid fa-eye text-brand-orange mt-1"></i>
+                        <div>
+                            <h4 class="font-bold text-white text-sm uppercase tracking-wide">Visão 360º</h4>
+                            <p class="text-gray-500 text-sm mt-1">Integração perfeita entre atração, conversão e retenção.</p>
+                        </div>
+                    </div>
+                    <div class="glass-card p-5 flex items-start gap-4">
+                        <i class="fa-solid fa-network-wired text-brand-orange mt-1"></i>
+                        <div>
+                            <h4 class="font-bold text-white text-sm uppercase tracking-wide">Marketing & Tecnologia</h4>
+                            <p class="text-gray-500 text-sm mt-1">Automação e ferramentas avançadas potencializando resultados.</p>
+                        </div>
+                    </div>
+                    <div class="glass-card p-5 flex items-start gap-4">
+                        <i class="fa-solid fa-handshake text-brand-orange mt-1"></i>
+                        <div>
+                            <h4 class="font-bold text-white text-sm uppercase tracking-wide">Atendimento Exclusivo</h4>
+                            <p class="text-gray-500 text-sm mt-1">Foco total no cliente, como um parceiro real de negócios.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-24 border-t border-white/5">
+        <div class="container mx-auto px-6 text-center animate-on-scroll">
+            <h3 class="text-sm font-bold tracking-widest text-gray-500 uppercase mb-8">Empresas e Projetos Impactados</h3>
+            
+            <!-- Placeholder para logos de clientes -->
+            <div class="flex flex-wrap justify-center items-center gap-12 opacity-50 grayscale hover:grayscale-0 transition-all duration-500">
+                <i class="fa-brands fa-aws text-4xl text-gray-400"></i>
+                <i class="fa-brands fa-hubspot text-4xl text-gray-400"></i>
+                <i class="fa-brands fa-shopify text-4xl text-gray-400"></i>
+                <i class="fa-solid fa-building text-4xl text-gray-400"></i>
+                <!-- Adicione as logos reais aqui em SVG ou PNG transpartente -->
+            </div>
+        </div>
+    </section>
+
+    <section id="contato" class="py-32 relative">
+        <!-- Efeitos Visuais Background -->
+        <div class="absolute inset-0 bg-gradient-to-b from-[#050505] to-[#120500] -z-10"></div>
+        <div class="absolute bottom-0 left-1/2 -translate-x-1/2 w-full max-w-3xl h-64 bg-brand-orange/20 blur-[100px] -z-10"></div>
+
+        <div class="container mx-auto px-6">
+            <div class="glass-card max-w-5xl mx-auto overflow-hidden animate-on-scroll border-brand-orange/20 shadow-[0_0_50px_rgba(255,107,0,0.1)]">
+                <div class="grid grid-cols-1 lg:grid-cols-2">
+                    
+                    <!-- Copy do CTA -->
+                    <div class="p-10 md:p-16 flex flex-col justify-center border-b lg:border-b-0 lg:border-r border-white/10">
+                        <h2 class="text-4xl md:text-5xl font-bold mb-6 text-white">
+                            Pronto para acelerar o crescimento da sua empresa?
+                        </h2>
+                        <p class="text-gray-400 text-lg mb-8">
+                            Agende uma consultoria gratuita e descubra como podemos estruturar uma estratégia de marketing capaz de gerar mais oportunidades, autoridade e previsibilidade para o seu negócio.
+                        </p>
+                        
+                        <div class="space-y-4">
+                            <div class="flex items-center gap-3 text-sm text-gray-300">
+                                <i class="fa-solid fa-check-circle text-brand-orange"></i> Diagnóstico do seu funil atual
+                            </div>
+                            <div class="flex items-center gap-3 text-sm text-gray-300">
+                                <i class="fa-solid fa-check-circle text-brand-orange"></i> Identificação de gargalos de Growth
+                            </div>
+                            <div class="flex items-center gap-3 text-sm text-gray-300">
+                                <i class="fa-solid fa-check-circle text-brand-orange"></i> Plano de ação inicial estratégico
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Formulário de Qualificação -->
+                    <div class="p-10 md:p-16 bg-[#030303]">
+                        <form class="space-y-5" onsubmit="event.preventDefault(); alert('Formulário mockado! Em produção, conecte ao Formspree, RD Station ou webhook do Zapier.');">
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                                <div>
+                                    <label class="block text-xs font-semibold text-gray-500 uppercase tracking-wide mb-2">Nome Completo</label>
+                                    <input type="text" required class="input-premium w-full px-4 py-3 rounded-lg text-sm" placeholder="Seu nome">
+                                </div>
+                                <div>
+                                    <label class="block text-xs font-semibold text-gray-500 uppercase tracking-wide mb-2">Empresa</label>
+                                    <input type="text" required class="input-premium w-full px-4 py-3 rounded-lg text-sm" placeholder="Nome da empresa">
+                                </div>
+                            </div>
+                            
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                                <div>
+                                    <label class="block text-xs font-semibold text-gray-500 uppercase tracking-wide mb-2">E-mail Corporativo</label>
+                                    <input type="email" required class="input-premium w-full px-4 py-3 rounded-lg text-sm" placeholder="voce@empresa.com">
+                                </div>
+                                <div>
+                                    <label class="block text-xs font-semibold text-gray-500 uppercase tracking-wide mb-2">WhatsApp</label>
+                                    <input type="tel" required class="input-premium w-full px-4 py-3 rounded-lg text-sm" placeholder="(11) 90000-0000">
+                                </div>
+                            </div>
+
+                            <div>
+                                <label class="block text-xs font-semibold text-gray-500 uppercase tracking-wide mb-2">Qual seu maior desafio hoje?</label>
+                                <textarea rows="3" required class="input-premium w-full px-4 py-3 rounded-lg text-sm resize-none" placeholder="Ex: Precisamos gerar mais leads B2B qualificados..."></textarea>
+                            </div>
+
+                            <div class="pt-4 text-center sm:text-right">
+                                <!-- Botão Formulário LED -->
+                                <button type="submit" class="btn-led-wrapper w-full cursor-pointer border-0">
+                                    <span class="btn-led-inner">
+                                        Solicitar Consultoria <i class="fa-solid fa-paper-plane ml-2 text-sm"></i>
+                                    </span>
+                                </button>
+                                <p class="text-xs text-gray-600 mt-4 flex items-center justify-center sm:justify-end gap-1">
+                                    <i class="fa-solid fa-lock text-[10px]"></i> Seus dados estão seguros.
+                                </p>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="border-t border-white/5 bg-[#050505] py-12">
+        <div class="container mx-auto px-6">
+            <div class="flex flex-col md:flex-row justify-between items-center gap-6">
+                
+                <div class="text-xl font-bold tracking-tighter text-white flex items-center gap-2">
+                    Kevin Flores <span class="text-brand-orange text-xs font-normal tracking-normal uppercase border border-brand-orange/30 px-2 py-0.5 rounded ml-2">Marketing</span>
+                </div>
+                
+                <div class="flex space-x-6">
+                    <!-- Substituir pelos links reais -->
+                    <a href="#" class="w-10 h-10 rounded-full glass-card flex items-center justify-center text-gray-400 hover:text-white hover:border-brand-orange transition-all">
+                        <i class="fa-brands fa-linkedin-in"></i>
+                    </a>
+                    <a href="#" class="w-10 h-10 rounded-full glass-card flex items-center justify-center text-gray-400 hover:text-white hover:border-brand-orange transition-all">
+                        <i class="fa-brands fa-instagram"></i>
+                    </a>
+                    <a href="#" class="w-10 h-10 rounded-full glass-card flex items-center justify-center text-gray-400 hover:text-white hover:border-brand-orange transition-all">
+                        <i class="fa-brands fa-whatsapp"></i>
+                    </a>
+                    <a href="#" class="w-10 h-10 rounded-full glass-card flex items-center justify-center text-gray-400 hover:text-white hover:border-brand-orange transition-all">
+                        <i class="fa-regular fa-envelope"></i>
+                    </a>
+                </div>
+            </div>
+            
+            <div class="mt-8 pt-8 border-t border-white/5 flex flex-col md:flex-row justify-between items-center gap-4 text-xs text-gray-500">
+                <p>&copy; 2026 Kevin Flores. Todos os direitos reservados.</p>
+                <p class="font-medium tracking-wide">Transformando Marketing em <span class="text-brand-orange">Crescimento.</span></p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Intersection Observer para disparar animações de fade/up ao scrollar
+        document.addEventListener('DOMContentLoaded', () => {
+            const observerOptions = {
+                root: null,
+                rootMargin: '0px',
+                threshold: 0.15
+            };
+
+            const observer = new IntersectionObserver((entries, observer) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('is-visible');
+                        // Opcional: descomente a linha abaixo se quiser que a animação ocorra apenas uma vez
+                        // observer.unobserve(entry.target);
+                    }
+                });
+            }, observerOptions);
+
+            const elementsToAnimate = document.querySelectorAll('.animate-on-scroll');
+            elementsToAnimate.forEach(el => observer.observe(el));
+        });
+    </script>
+</body>
+</html>
